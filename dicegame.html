@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dice game</title>
+  </head>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .player {
+      display: inline-block;
+      width: 300px;
+      margin: 20px;
+      padding: 20px;
+      border: 2px solid #d9acac;
+      border-radius: 10px;
+    }
+    .dice {
+      font-size: 100px;
+      margin: 20px;
+    }
+  </style>
+
+  <body>
+    <h1>Dice Game</h1>
+    <div>
+      <label for="target">target score</label>
+      <input type="number" id="target" value="50" min="1" />
+    </div>
+    <div class="player">
+      <h2>Player 1</h2>
+      <div class="dice" id="dice1">&#9858;</div>
+      <p>score:<span id="score1">0</span></p>
+      <button id="button1" onclick="rollDice()">Roll Dice</button>
+    </div>
+    <div class="player">
+      <h2>Player 2</h2>
+      <div class="dice" id="dice2">&#9858;</div>
+      <p>score:<span id="score2">0</span></p>
+      <button id="button2" onclick="rollDice()">Roll Dice</button>
+    </div>
+    <br />
+    <button onclick="resetGame()">reset Game</button>
+    <script>
+
+      let score=[0,0];
+      const diceSymbols=["&#9856;","&#9857;","&#9858;","&#9859;","&#9860;","&#9861"];
+
+      let player=1
+      function rollDice() {
+      if (player==1) {
+          const roll=Math.floor(Math.random()*6)+1;
+          document.getElementById("dice1").innerHTML=diceSymbols[roll-1];
+          score[player-1]+=roll;
+          document.getElementById("score1").innerHTML=score[player-1];
+          const target=parseInt(document.getElementById("target").value);
+          if(score[player-1]>=target) {
+              alert(`player ${player} wins!`);
+              resetGame();
+          }
+          const button1=document.getElementById("button1");
+          button1.disabled=true;
+          const button2=document.getElementById("button2");
+          button2.disabled=false;
+          player=2;
+      }
+      else if (player==2) {
+          const roll=Math.floor(Math.random()*6)+1;
+          document.getElementById("dice2").innerHTML=diceSymbols[roll-1];
+          score[player-1]+=roll;
+          document.getElementById("score2").innerHTML=score[player-1];
+          const target=parseInt(document.getElementById("target").value);
+          if(score[player-1]>=target) {
+              alert(`player ${player} wins!`);
+              resetGame();
+          }
+          const button2=document.getElementById("button2");
+          button2.disabled=true;
+          const button1=document.getElementById("button1");
+          button1.disabled=false;
+          player=1;
+      }
+    }
+
+      function resetGame() {
+          score=[0,0];
+          document.getElementById('score1').textcontent='0';
+          document.getElementById('score2').textcontent='0';
+          document.getElementById('dice1').textContent='&#9858;';
+          document.getElementById('dice2').textContent='&#9858;';
+
+      }
+    </script>
+  </body>
+</html>
